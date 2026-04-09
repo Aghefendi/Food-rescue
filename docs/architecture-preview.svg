@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="760" viewBox="0 0 1560 760" role="img" aria-labelledby="title desc">
+  <title id="title">Food Rescue Backend Architecture Preview</title>
+  <desc id="desc">Architecture diagram showing clients, Spring Boot API, core modules, PostgreSQL, Redis, Firebase Auth, and payment gateway boundary.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2f5d50" />
+    </marker>
+    <marker id="arrow-dashed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8c6d1f" />
+    </marker>
+    <style>
+      .title { font: 700 28px "Segoe UI", Arial, sans-serif; fill: #18322b; }
+      .label { font: 700 18px "Segoe UI", Arial, sans-serif; fill: #18322b; }
+      .text { font: 600 16px "Segoe UI", Arial, sans-serif; fill: #24473d; }
+      .small { font: 600 14px "Segoe UI", Arial, sans-serif; fill: #7b6224; }
+      .panel { fill: #f4efe4; stroke: #d7c8a3; stroke-width: 2; rx: 24; }
+      .api { fill: #e7f2ed; stroke: #7db39d; stroke-width: 2; rx: 20; }
+      .module { fill: #ffffff; stroke: #a7c8bb; stroke-width: 2; rx: 16; }
+      .store { fill: #fdfaf3; stroke: #d8c07c; stroke-width: 2; rx: 16; }
+      .line { stroke: #2f5d50; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+      .dashed { stroke: #8c6d1f; stroke-width: 3; fill: none; stroke-dasharray: 10 8; marker-end: url(#arrow-dashed); }
+    </style>
+  </defs>
+
+  <rect width="1560" height="760" fill="#fcfaf6" />
+  <text x="70" y="70" class="title">Food Rescue Marketplace Backend</text>
+
+  <rect x="60" y="170" width="240" height="250" class="panel" />
+  <text x="180" y="215" text-anchor="middle" class="label">Clients</text>
+  <rect x="90" y="245" width="180" height="46" class="module" />
+  <text x="180" y="274" text-anchor="middle" class="text">Customer App</text>
+  <rect x="90" y="307" width="180" height="46" class="module" />
+  <text x="180" y="336" text-anchor="middle" class="text">Merchant Panel</text>
+  <rect x="90" y="369" width="180" height="46" class="module" />
+  <text x="180" y="398" text-anchor="middle" class="text">Admin Console</text>
+
+  <rect x="380" y="210" width="270" height="120" class="api" />
+  <text x="515" y="260" text-anchor="middle" class="label">Spring Boot API</text>
+  <text x="515" y="292" text-anchor="middle" class="text">JWT Security + REST Controllers</text>
+
+  <rect x="720" y="120" width="400" height="500" class="panel" />
+  <text x="920" y="165" text-anchor="middle" class="label">Core Modules</text>
+
+  <rect x="780" y="195" width="280" height="54" class="module" />
+  <text x="920" y="228" text-anchor="middle" class="text">Auth and Shared Security</text>
+  <rect x="780" y="265" width="280" height="54" class="module" />
+  <text x="920" y="298" text-anchor="middle" class="text">Stores, Bags, Discovery</text>
+  <rect x="780" y="335" width="280" height="54" class="module" />
+  <text x="920" y="368" text-anchor="middle" class="text">Orders and Redemption</text>
+  <rect x="780" y="405" width="280" height="54" class="module" />
+  <text x="920" y="438" text-anchor="middle" class="text">Payments</text>
+  <rect x="780" y="475" width="280" height="54" class="module" />
+  <text x="920" y="508" text-anchor="middle" class="text">Notifications and Consents</text>
+  <rect x="780" y="545" width="280" height="54" class="module" />
+  <text x="920" y="578" text-anchor="middle" class="text">Scheduled Workers</text>
+
+  <rect x="1250" y="195" width="230" height="110" class="store" />
+  <text x="1365" y="242" text-anchor="middle" class="label">PostgreSQL</text>
+  <text x="1365" y="274" text-anchor="middle" class="text">+ PostGIS</text>
+
+  <rect x="1250" y="345" width="230" height="82" class="store" />
+  <text x="1365" y="394" text-anchor="middle" class="label">Redis</text>
+
+  <rect x="1250" y="470" width="230" height="84" class="store" />
+  <text x="1365" y="505" text-anchor="middle" class="label">Firebase Auth</text>
+  <text x="1365" y="532" text-anchor="middle" class="small">optional login</text>
+
+  <rect x="1250" y="585" width="230" height="92" class="store" />
+  <text x="1365" y="624" text-anchor="middle" class="label">Payment Gateway</text>
+  <text x="1365" y="651" text-anchor="middle" class="small">checkout + callback</text>
+
+  <path d="M 300 295 C 335 295, 340 270, 380 270" class="line" />
+
+  <path d="M 650 240 C 685 240, 700 222, 780 222" class="line" />
+  <path d="M 650 256 C 690 256, 700 292, 780 292" class="line" />
+  <path d="M 650 272 C 690 272, 700 362, 780 362" class="line" />
+  <path d="M 650 288 C 690 288, 700 432, 780 432" class="line" />
+  <path d="M 650 304 C 690 304, 700 502, 780 502" class="line" />
+
+  <path d="M 1060 222 C 1125 222, 1170 230, 1250 250" class="line" />
+  <path d="M 1060 292 C 1125 292, 1170 260, 1250 250" class="line" />
+  <path d="M 1060 362 C 1125 362, 1170 250, 1250 250" class="line" />
+  <path d="M 1060 432 C 1125 432, 1170 245, 1250 250" class="line" />
+  <path d="M 1060 502 C 1125 502, 1170 255, 1250 250" class="line" />
+
+  <path d="M 1060 222 C 1130 222, 1170 355, 1250 386" class="line" />
+  <path d="M 1060 222 C 1120 222, 1170 470, 1250 512" class="dashed" />
+  <path d="M 1060 432 C 1125 432, 1170 610, 1250 631" class="dashed" />
+
+  <path d="M 1060 572 C 1110 572, 1125 380, 780 362" class="line" />
+  <path d="M 1060 572 C 1110 572, 1125 525, 780 502" class="line" />
+</svg>

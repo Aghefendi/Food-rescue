@@ -15,33 +15,7 @@ This repository is positioned as a portfolio project, but it is built with produ
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    Client[Mobile or Web Client] --> API[Spring Boot API]
-
-    subgraph API["Modular Monolith"]
-        AUTH[Auth]
-        DISC[Discovery]
-        BAGS[Bags]
-        ORD[Orders]
-        PAY[Payments]
-        STORE[Stores]
-        NOTIF[Notifications]
-        CONS[Consents]
-        SHARED[Shared Security and Audit]
-    end
-
-    API --> PG[(PostgreSQL + PostGIS)]
-    API --> REDIS[(Redis)]
-
-    ORD -. state changes .-> PAY
-    ORD -. events .-> NOTIF
-    BAGS -. publish events .-> NOTIF
-
-    WORK1[ReserveTimeoutWorker] -.-> ORD
-    WORK2[OrderNoShowWorker] -.-> ORD
-    WORK3[NotificationDigestWorker] -.-> NOTIF
-```
+![Architecture diagram](docs/architecture-preview.svg)
 
 ### Persistence approach
 
