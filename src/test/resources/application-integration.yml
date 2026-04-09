@@ -1,0 +1,53 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+  task:
+    scheduling:
+      enabled: false
+
+orders:
+  reserve:
+    security:
+      no-show-window-days: 30
+      no-show-threshold: 3
+      no-show-block-hours: 24
+    timeout-worker:
+      enabled: false
+  redeem:
+    qr-signature-secret: test-qr-secret
+    no-show-worker:
+      enabled: false
+    security:
+      max-attempts: 3
+      cooldown-minutes: 10
+      max-keys: 1000
+
+payments:
+  iyzico:
+    signature-secret: test-iyzico-secret
+    checkout-base-url: https://sandbox.iyzico.local/checkout
+
+notifications:
+  digest:
+    enabled: false
+
+security:
+  auth:
+    jwt-secret: test-jwt-secret-test-jwt-secret-test-jwt-secret-test-jwt-secret!
+    mock:
+      enabled: true
+      fixed-otp: 000000
+  rate-limit:
+    enabled: false
+    store: caffeine
+    max-requests: 10
+    window-ms: 60000
+    max-keys: 500

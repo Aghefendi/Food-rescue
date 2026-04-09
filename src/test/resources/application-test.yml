@@ -1,0 +1,64 @@
+spring:
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      database: ${REDIS_DATABASE:1}
+      timeout: 200ms
+      connect-timeout: 200ms
+  datasource:
+    url: jdbc:h2:mem:food_rescue;MODE=PostgreSQL;DATABASE_TO_UPPER=false;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+  flyway:
+    enabled: false
+  task:
+    scheduling:
+      enabled: false
+
+orders:
+  reserve:
+    security:
+      no-show-window-days: 30
+      no-show-threshold: 3
+      no-show-block-hours: 24
+    timeout-worker:
+      enabled: false
+  redeem:
+    qr-signature-secret: test-qr-secret
+    no-show-worker:
+      enabled: false
+    security:
+      max-attempts: 3
+      cooldown-minutes: 10
+      max-keys: 1000
+
+payments:
+  iyzico:
+    signature-secret: test-iyzico-secret
+    checkout-base-url: https://sandbox.iyzico.local/checkout
+
+notifications:
+  digest:
+    enabled: false
+
+firebase:
+  project-id: false
+
+security:
+  auth:
+    jwt-secret: test-jwt-secret-test-jwt-secret-test-jwt-secret-test-jwt-secret!
+    mock:
+      enabled: true
+      fixed-otp: 000000
+  rate-limit:
+    enabled: false
+    store: caffeine
+    max-requests: 10
+    window-ms: 60000
+    max-keys: 500

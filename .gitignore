@@ -1,0 +1,40 @@
+# Build
+target/
+*.class
+*.jar
+!.mvn/wrapper/*.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+Program
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# AI tool configs (local only)
+.cursorrules
+.windsurfrules
+AGENTS.md
+GEMINI.md
+CLAUDE.md
+.claude/
+.code-review-graph/
+.mcp.json
+
+# Docker volumes
+pgdata/
+redisdata/
+
+# Logs
+*.log

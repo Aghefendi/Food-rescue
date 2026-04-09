@@ -1,0 +1,2 @@
+ALTER TABLE stores ADD COLUMN approved_at TIMESTAMPTZ;
+ALTER TABLE stores ADD COLUMN rejected_at TIMESTAMPTZ;

@@ -1,0 +1,62 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+      - "9090:9090"
+    env_file: .env
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-dev}
+      DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-food_rescue}
+      DB_USERNAME: ${POSTGRES_USER:-food_rescue}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-food_rescue}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-food_rescue}
+      SECURITY_AUTH_JWT_SECRET: ${JWT_SECRET}
+      SECURITY_AUTH_MOCK_ENABLED: ${MOCK_AUTH_ENABLED:-true}
+      SECURITY_AUTH_MOCK_FIXED_OTP: ${MOCK_FIXED_OTP:-000000}
+      FIREBASE_PROJECT_ID: ${FIREBASE_PROJECT_ID:-}
+      FIREBASE_CREDENTIALS_JSON: ${FIREBASE_CREDENTIALS_JSON:-}
+      ORDERS_QR_SIGNATURE_SECRET: ${QR_SIGNATURE_SECRET:-qr-secret-dev}
+      IYZICO_SIGNATURE_SECRET: ${IYZICO_SIGNATURE_SECRET:-sandbox}
+      IYZICO_CHECKOUT_BASE_URL: ${IYZICO_CHECKOUT_BASE_URL:-https://sandbox-api.iyzipay.com}
+      SECURITY_CORS_ALLOWED_ORIGINS: ${SECURITY_CORS_ALLOWED_ORIGINS:-http://localhost:3000}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  postgres:
+    image: postgis/postgis:16-3.4-alpine
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-food_rescue}
+      POSTGRES_USER: ${POSTGRES_USER:-food_rescue}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-food_rescue}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-food_rescue} -d ${POSTGRES_DB:-food_rescue}"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    command: redis-server --requirepass ${REDIS_PASSWORD:-food_rescue}
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a ${REDIS_PASSWORD:-food_rescue} ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  pgdata:
+  redisdata:
